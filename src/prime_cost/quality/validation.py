@@ -80,7 +80,7 @@ def score(n_rows: dict, issues: pd.DataFrame) -> dict:
     for ds, n in n_rows.items():
         sub = issues[issues["dataset"] == ds]
         # a record counts once, with its worst severity
-        worst = sub.assign(w=sub["severity"].map(SEVERITY_WEIGHT)).groupby("record_id")["w"].max()
+        worst = sub.assign(w=sub["severity"].map(SEVERITY_WEIGHT).astype(float)).groupby("record_id")["w"].max()
         per[ds] = round(100.0 * (1.0 - worst.sum() / max(n, 1)), 2)
     return {"by_dataset": per, "overall": round(sum(per.values()) / len(per), 2)}
 
